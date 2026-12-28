@@ -1,0 +1,71 @@
+cff-version: 1.2.0
+type: software
+title: "Model-based estimation of ultrasonic echoes"
+version: "0.1.0"
+authors:
+  - family-names: Demirli
+    given-names: Ramazan
+message: >-
+  Please cite Part I for the model and estimation algorithms. If you use the
+  Python software or notebooks, also cite the software version you used.
+abstract: >-
+  Python estimators and educational notebooks for Gaussian ultrasonic echoes.
+  Synthetic experiments compare parameter estimates with Cramér–Rao bounds
+  and measure how initialization affects the recovery of overlapping echoes.
+preferred-citation:
+  type: article
+  title: "Model-Based Estimation of Ultrasonic Echoes, Part I: Analysis and Algorithms"
+  authors:
+    - family-names: Demirli
+      given-names: Ramazan
+    - family-names: Saniie
+      given-names: Jafar
+  journal: "IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control"
+  year: 2001
+  month: 5
+  volume: 48
+  issue: 3
+  start: 787
+  end: 802
+  doi: "10.1109/58.920713"
+references:
+  - type: article
+    title: "Model-Based Estimation of Ultrasonic Echoes, Part II: Nondestructive Evaluation Applications"
+    authors:
+      - family-names: Demirli
+        given-names: Ramazan
+      - family-names: Saniie
+        given-names: Jafar
+    journal: "IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control"
+    year: 2001
+    month: 5
+    volume: 48
+    issue: 3
+    start: 803
+    end: 811
+    doi: "10.1109/58.920714"
+  - type: article
+    title: "A Successive Parameter Estimation Algorithm for Chirplet Signal Decomposition"
+    authors:
+      - family-names: Lu
+        given-names: Yufeng
+      - family-names: Demirli
+        given-names: Ramazan
+      - family-names: Cardoso
+        given-names: Guilherme
+      - family-names: Saniie
+        given-names: Jafar
+    journal: "IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control"
+    year: 2006
+    month: 11
+    volume: 53
+    issue: 11
+    start: 2121
+    end: 2131
+    doi: "10.1109/TUFFC.2006.152"
+  - type: software
+    title: "Chirplet"
+    authors:
+      - family-names: Luchies
+        given-names: Adam
+    repository-code: "https://github.com/aluchies/chirplet"
