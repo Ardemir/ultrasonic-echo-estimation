@@ -2,9 +2,11 @@
 
 *By Ramazan Demirli*
 
-**How accurately can we measure the time between two overlapping echoes from their noisy sum?**
+**How accurately can we estimate the parameters of ultrasonic echoes in noise, particularly when they overlap?**
 
-These Python notebooks revisit the Gaussian echo model originally published by myself and my advisor Prof. Jafar Saniie in 2001. I use synthetic signals to test how noise and starting guesses affect parameter recovery.
+In 2001, my doctoral advisor, Prof. Jafar Saniie, and I presented a model-based approach to ultrasonic echo estimation. This repository revisits that work through a Python implementation of Gaussian echo estimation algorithms. Using simulated ultrasonic echoes, we further investigate the effects of noise and initialization on parameter estimation accuracy.
+
+The following example illustrates one of the challenges associated with estimating overlapping echoes.
 
 ## Case III · A good fit can hide a large timing error
 
@@ -22,22 +24,22 @@ I tested all three starts on the same 1,000 observations of this pair at **11.7 
 | Smoothed envelope | 99.7% | 62.6% |
 | Successive parameter estimation (SPE) | 99.7% | 60.2% |
 
-With envelope initialization, **371 of 997 converged fits** still missed the spacing window.
+With envelope-based initialization, **371 of 997 converged fits** still missed the spacing window.
 
 ## Explore the notebooks
 
-1. [Single echo](notebooks/single_echo_estimation.ipynb) — Derive the Gauss–Newton update, measure bias and compare sample variances with Cramér–Rao bounds. SNR follows Part I’s energy convention, Eq. (8).
-2. [Multiple echoes](notebooks/multiple_echo_estimation.ipynb) — Separate overlapping echoes and investigate why initialization matters. Section 3.3 compares paired outcomes and explains the figure above.
+1. [Single echo estimation](notebooks/single_echo_estimation.ipynb) — Derive the Gauss–Newton update, measure bias and compare sample variances with Cramér–Rao bounds.
+2. [Multiple echo estimation](notebooks/multiple_echo_estimation.ipynb) — Separate overlapping echoes and investigate why initialization matters. Section 3.3 compares paired outcomes and explains the figure above.
 
-## Gaussian echo model
+## Gaussian Echo Model
 
-The [Gaussian model](src/echo_estimator/gaussian_echo.py) describes each echo with five parameters.
+The [Gaussian Echo Model (GEM)](src/echo_estimator/gaussian_echo.py) describes an ultrasonic echo with five parameters.
 
 $$
 s(t)=\beta e^{-\alpha(t-\tau)^2}\cos\left(2\pi f_c(t-\tau)+\phi\right)
 $$
 
-The [Gauss–Newton estimator](src/echo_estimator/gauss_newton_gem.py) estimates amplitude $\beta$ separately, then updates bandwidth factor $\alpha$, arrival time $\tau$, center frequency $f_c$ and phase $\phi$. Given the echo count, [space-alternating generalized expectation-maximization (SAGE)](src/echo_estimator/sage_gem.py) updates one echo at a time.
+The [Gauss–Newton estimator](src/echo_estimator/gauss_newton_gem.py) estimates the amplitude $\beta$ analytically and iteratively updates the bandwidth factor $\alpha$, arrival time $\tau$, center frequency $f_c$ and phase $\phi$. When the number of echoes is known, the [space-alternating generalized expectation-maximization (SAGE)](src/echo_estimator/sage_gem.py) algorithm estimates the parameters of one echo at a time.
 
 ## Implementation provenance
 
@@ -102,3 +104,7 @@ Cite Part I for the method. For the Python code and notebooks, also cite Ramazan
 ## License
 
 Free for noncommercial research, teaching and personal study under the [Noncommercial Research and Education License](LICENSE). Commercial use, including R&D for a commercial product or service, requires prior written permission from Ramazan Demirli.
+
+## Feedback
+
+I welcome feedback on the implementation, parameter estimation methods and numerical experiments. Please contact me at [ramazan.demirli@gmail.com](mailto:ramazan.demirli@gmail.com).
