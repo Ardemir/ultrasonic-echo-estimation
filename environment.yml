@@ -9,3 +9,6 @@ dependencies:
   - nbclient
   - pip
   - setuptools>=68
+channels:
+  - conda-forge
+
