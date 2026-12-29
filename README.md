@@ -47,14 +47,21 @@ This project adds absolute peak normalization for single echoes, a [paired compa
 
 ## Run locally
 
-Open a terminal with Conda on macOS or Linux, or Anaconda Prompt on Windows. From the project root, choose one environment. Create it once and activate it for each session.
+From the project root, choose one environment. Create it once and activate it for each session. On Windows, use Anaconda Prompt.
 
-| Environment | Create | Activate |
-|---|---|---|
-| [Flexible](environment.yml) for exploration | `conda env create -f environment.yml` | `conda activate scientific` |
-| [Reference](environment-reference.yml) to reproduce the results | `conda env create -f environment-reference.yml` | `conda activate echo-reference` |
+**[Flexible environment](environment.yml)** for macOS (Intel or Apple silicon), Linux and Windows. This command uses only conda-forge.
 
-The reference environment pins Python and the main libraries used on Apple silicon. Conda selects platform-specific builds and indirect dependencies.
+```text
+conda create -n scientific --override-channels -c conda-forge -f environment.yml
+conda activate scientific
+```
+
+**[Reference environment](environment-reference.yml) for Apple silicon only.** It pins Python and the main libraries used for the reported results.
+
+```text
+conda env create -f environment-reference.yml
+conda activate echo-reference
+```
 
 Install the project in editable mode using the active environment’s build tools. Register the notebook kernel once per environment.
 
