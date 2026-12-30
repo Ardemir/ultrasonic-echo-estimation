@@ -51,7 +51,7 @@ This project adds absolute peak normalization for single echoes, a [paired compa
 
 From the project root, choose one environment. Create it once and activate it for each session. On Windows, use Anaconda Prompt.
 
-**[Flexible environment](environment.yml)** for macOS (Intel or Apple silicon), Linux and Windows. This command uses only conda-forge.
+**[Flexible environment](environment.yml)** for macOS (Intel or Apple silicon), Linux and Windows. The command below uses only conda-forge and requires **Conda 26.3 or later**. Check your version with `conda --version`.
 
 ```text
 conda create -n scientific --override-channels -c conda-forge -f environment.yml
